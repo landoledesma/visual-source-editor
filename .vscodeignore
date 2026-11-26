@@ -1,0 +1,17 @@
+.vscode/**
+.github/**
+.gitignore
+.patch-test.txt
+.env*
+*.vsix
+tickets/**
+src/**
+scripts/**
+visual-editor-plan.md
+tsconfig.json
+**/*.map
+**/*.test.js
+**/*.test.js.map
+node_modules/@types/**
+node_modules/typescript/**
+node_modules/@vscode/vsce/**

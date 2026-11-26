@@ -1,0 +1,135 @@
+{
+  "name": "visual-source-editor",
+  "displayName": "Visual Source Editor",
+  "description": "Edit static web copy in a local preview or jump to the component that renders it.",
+  "version": "0.1.3",
+  "publisher": "local-dev",
+  "private": true,
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/landoledesma/visual-source-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/landoledesma/visual-source-editor/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "visual editor",
+    "preview",
+    "react",
+    "nextjs",
+    "astro",
+    "html"
+  ],
+  "activationEvents": [
+    "onCommand:visualSourceEditor.openPreview",
+    "onCommand:visualSourceEditor.openStaticHtml",
+    "onCommand:visualSourceEditor.toggleEditMode",
+    "onCommand:visualSourceEditor.referenceSelectedElement",
+    "onCommand:visualSourceEditor.openSourceForSelectedElement",
+    "onCommand:visualSourceEditor.reloadPreview"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "visualSourceEditor.openPreview",
+        "title": "Open Preview",
+        "category": "Visual Source Editor"
+      },
+      {
+        "command": "visualSourceEditor.openStaticHtml",
+        "title": "Open Static HTML",
+        "category": "Visual Source Editor"
+      },
+      {
+        "command": "visualSourceEditor.toggleEditMode",
+        "title": "Toggle Edit Mode",
+        "category": "Visual Source Editor"
+      },
+      {
+        "command": "visualSourceEditor.referenceSelectedElement",
+        "title": "Open Source for Selected Element (Legacy Alias)",
+        "category": "Visual Source Editor"
+      },
+      {
+        "command": "visualSourceEditor.openSourceForSelectedElement",
+        "title": "Open Source for Selected Element",
+        "category": "Visual Source Editor"
+      },
+      {
+        "command": "visualSourceEditor.reloadPreview",
+        "title": "Reload Preview",
+        "category": "Visual Source Editor"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "visualSourceEditor.referenceSelectedElement",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Visual Source Editor",
+      "properties": {
+        "visualSourceEditor.defaultPreviewUrl": {
+          "type": "string",
+          "default": "http://localhost:5173",
+          "description": "Default URL when connecting to a local development server from Open Preview."
+        },
+        "visualSourceEditor.saveAfterEdit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save the source file after a visual edit so HMR can refresh the preview. WorkspaceEdit still keeps the edit in VS Code's undo history."
+        },
+        "visualSourceEditor.startInEditMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable selection and inline editing whenever a preview opens."
+        },
+        "visualSourceEditor.maxSourceFiles": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 50,
+          "maximum": 10000,
+          "description": "Maximum number of source files searched during one resolution operation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p . && node scripts/copy-assets.mjs",
+    "watch": "tsc -watch -p .",
+    "pretest": "npm run compile",
+    "test": "node --test --test-timeout=30000 out/test/*.test.js",
+    "package": "npm run compile && vsce package"
+  },
+  "dependencies": {
+    "@astrojs/compiler": "^2.12.2",
+    "@babel/parser": "^7.28.3",
+    "parse5": "^7.3.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.6.0",
+    "jsdom": "^30.0.1",
+    "typescript": "^5.8.3"
+  }
+}
